@@ -26,7 +26,7 @@ parsePlantumlCodeBlocks("http://www.your-plantuml-server.com/plantuml")
 ```
 
 ## License
-deflate.js: Copyright (C) 1999 Masanao Izumo <iz@onicos.co.jp>. Some sources claim this to be GPL-2
-encode.js: From https://plantuml.com/code-javascript-synchronous. GPL-3
-plantuml_codeblock_parse.js: David Svantesson. MIT or GPL-2 or GPL-3 at your choice.
+- deflate.js: Copyright (C) 1999 Masanao Izumo <iz@onicos.co.jp>. Some sources claim this to be GPL-2
+- encode.js: From https://plantuml.com/code-javascript-synchronous. GPL-3
+- plantuml_codeblock_parse.js: David Svantesson. MIT or GPL-2 or GPL-3 at your choice.
 
