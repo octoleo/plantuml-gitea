@@ -1,12 +1,12 @@
 # PlantUML
 
-Javascript necessary to render PlantUML from content in a html-block of class "language-uml".
+Pure JavaScript necessary to render PlantUML from content in a html-block of class "language-uml".
 
 > With help to get this to work on Gitea.
 
 ## Install
 Copy the javascript files to your server.
-Then to convert all html blocks having the class `language-uml` add the following to the html page:
+Then to convert all html blocks having the class `language-uml` add the following pure JavaScript to the html page:
 ```html
 <script src="https://your-server.com/deflate.js"></script>
 <script src="https://your-server.com/encode.js"></script>
@@ -23,16 +23,29 @@ Then place the following code in `custom/templates/custom/footer.tmpl`:
 
 ```html
 <script>
-  $(async () => {
-    if (!$('.language-uml').length) return;
+  (async () => {
+    const umlBlocks = document.querySelectorAll('.language-uml');
+    if (!umlBlocks.length) return;
+
+    const loadScript = (src) =>
+      new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.async = true;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.append(script);
+      });
+
     await Promise.all([
-      $.getScript('https://your-server.com/deflate.js'), 
-      $.getScript('https://your-server.com/encode.js'),
-      $.getScript('https://your-server.com/plantuml.js'),
+      loadScript('https://your-server.com/deflate.js'),
+      loadScript('https://your-server.com/encode.js'),
+      loadScript('https://your-server.com/plantuml.js'),
     ]);
+
     // Replace call with address to your plantuml server
     plantUML("http://www.plantuml.com/plantuml");
-  });
+  })();
 </script>
 ```
 
